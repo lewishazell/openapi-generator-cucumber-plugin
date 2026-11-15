@@ -44,32 +44,6 @@ def test_context():
         {{^hasHttpBearerMethods}}
         pass
         {{/hasHttpBearerMethods}}
-    
-    return {
-        "api_client": {{packageName}}.ApiClient(configuration),
-        "request": None,
-        "response": None,
-        "previous_response": None
-    }
-
-    target_host = target_host.strip() if target_host is not None else None
-    access_token = access_token.strip() if access_token is not None else None
-    security_scheme = security_scheme.strip() if security_scheme is not None else None
-    api_key = api_key.strip() if api_key is not None else None
-    api_key_prefix = api_key_prefix.strip() if api_key_prefix is not None else None
-
-    if not target_host:
-        raise ValueError("TARGET_HOST is not set or still set to the default placeholder. Please set the cucumber_target_host environment variable or pass -p cucumberTargetHost=... during generation.")
-
-    configuration = {{packageName}}.Configuration(host=target_host)
-
-    if access_token:
-        {{#hasHttpBearerMethods}}
-        configuration.access_token = access_token
-        {{/hasHttpBearerMethods}}
-        {{^hasHttpBearerMethods}}
-        raise ValueError("An access token has been set but the OpenAPI specification has no HTTP bearer authentication methods")
-        {{/hasHttpBearerMethods}}
 
     if api_key:
         {{#hasApiKeyMethods}}
@@ -77,7 +51,7 @@ def test_context():
             raise ValueError("Missing required configuration: 'cucumber_security_scheme'. When using an API key, please also set the cucumber_security_scheme environment variable")
 
         configuration.api_key[security_scheme] = api_key
-    
+
         if api_key_prefix:
             configuration.api_key_prefix[security_scheme] = api_key_prefix
         {{/hasApiKeyMethods}}
@@ -88,7 +62,8 @@ def test_context():
     return {
         "api_client": {{packageName}}.ApiClient(configuration),
         "request": None,
-        "response": None
+        "response": None,
+        "previous_response": None
     }
 
 scenarios("features/")

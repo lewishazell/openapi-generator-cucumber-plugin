@@ -37,7 +37,7 @@
               "location": ""
             },
             "result": {
-              "status": "failed"
+              "status": "passed"
             }
           },
           {
@@ -48,7 +48,7 @@
               "location": ""
             },
             "result": {
-              "status": "failed"
+              "status": "passed"
             }
           },
           {
@@ -59,7 +59,7 @@
               "location": ""
             },
             "result": {
-              "status": "failed"
+              "status": "passed"
             }
           }
         ]
