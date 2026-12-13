@@ -49,6 +49,8 @@ namespace {{packageName}}.Test
         private IServiceProvider serviceProvider;
         private IApiResponse previousResponse;
 
+        private System.Text.Json.JsonSerializerOptions JsonOptions => serviceProvider.GetRequiredService<JsonSerializerOptionsProvider>().Options;
+
         public StepDefinitions()
         {
             var defaultHost = "{{cucumberTargetHost}}";
@@ -189,7 +191,7 @@ namespace {{packageName}}.Test
                     if (parameter == "{{baseName}}")
                     {
                         {{^isFile}}
-                        request.Parameters.Set("{{baseName}}", JsonConvert.DeserializeObject<{{{dataType}}}>(value));
+                        request.Parameters.Set("{{baseName}}", System.Text.Json.JsonSerializer.Deserialize<{{{dataType}}}>(value, JsonOptions));
                         return;
                         {{/isFile}}
                         {{#isFile}}
