@@ -100,6 +100,9 @@ namespace {{packageName}}.Test
 
                 config.AddTokens(new BearerToken(accessToken ?? string.Empty));
                 {{/hasHttpBearerMethods}}
+                {{#hasHttpBasicMethods}}
+                config.AddTokens<BasicToken>(new UnusedBasicToken());
+                {{/hasHttpBasicMethods}}
                 {{#hasApiKeyMethods}}
 
                 bool apiKeySchemeFound = false;
@@ -457,6 +460,19 @@ namespace {{packageName}}.Test
                 return base.SendAsync(request, cancellationToken);
             }
         }
+
+        {{#hasHttpBasicMethods}}
+        private class UnusedBasicToken : BasicToken
+        {
+            public UnusedBasicToken() : base(string.Empty, string.Empty)
+            {
+            }
+
+            public override void UseInHeader(HttpRequestMessage request, string headerName)
+            {
+            }
+        }
+        {{/hasHttpBasicMethods}}
 
         private class RequestParameters
         {
